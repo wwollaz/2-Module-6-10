@@ -4,22 +4,15 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.layout.AlignmentLine
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.module6_9.ui.theme.Module69Theme
 
@@ -29,41 +22,52 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Module69Theme {
-                numberTwo()
-
-
+                number7()
             }
         }
     }
 }
 
-// 1
-@Preview(showBackground = true)
 @Composable
-fun numberOne(){
-    Box(modifier = Modifier
-        .background(color = Color.Black)
-        .size(width = 240.dp, height = 120.dp),
-        contentAlignment = Alignment.TopEnd) {
+fun number7() {
+    val arrayUser = listOf(
+        User("aaa", "AAA", "aaa", "+19999999999", "sdasadad"),
+        User("bbb", "BBB", "bbb", "+28888888888", "sfdsfsf"),
+        User("ccc", "CCC", "ccc", "+39999999999", "fdgdfgadad")
+    )
 
-        Image(painter = painterResource(R.drawable.circle),
-            contentDescription = "Круг")
+    Column(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        for (i in arrayUser) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(10.dp)
+                    .background(Color.LightGray),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = i.print(),
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
     }
 }
 
-// 2
-@Preview(showBackground = true)
-@Composable
-fun numberTwo(){
-    Box(modifier = Modifier
-        .size(width = 240.dp, height = 120.dp)
-        .background(Color.Blue),
-        contentAlignment = Alignment.Center) {
-
-        Image(painter = painterResource(R.drawable.circle),
-            contentDescription = "Круг",
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.FillBounds,
-            colorFilter = ColorFilter.tint(Color.Magenta))
+class User(
+    val name: String,
+    val patronymic: String,
+    val surname: String,
+    val phoneNumber: String,
+    val home: String
+) {
+    fun print(): String {
+        return "Имя: $name\n" +
+                "Отчество: $patronymic\n" +
+                "Фамилия: $surname\n" +
+                "Мобильный телефон: $phoneNumber\n" +
+                "Адрес: $home"
     }
 }
