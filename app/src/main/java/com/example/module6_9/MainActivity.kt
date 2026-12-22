@@ -37,33 +37,70 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// 1
-@Preview(showBackground = true)
+@Preview
 @Composable
-fun numberOne(){
-    Box(modifier = Modifier
-        .background(color = Color.Black)
-        .size(width = 240.dp, height = 120.dp),
-        contentAlignment = Alignment.TopEnd) {
+fun Shoping() {
+    var products by remember {
+        mutableStateOf(
+            listOf(
+                Product(0, "№1", 200),
+                Product(1, "№2", 67),
+                Product(2, "№3", 52)
+            )
+        )
+    }
+    val totalSum = products.sumOf { it.price }
 
-        Image(painter = painterResource(R.drawable.circle),
-            contentDescription = "Круг")
+    Column(modifier = Modifier.safeDrawingPadding()) {
+        for (product in products) {
+            Text(text = "${product.name} - ${product.price} рублей")
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        Text(text = "Товаров на сумму: $totalSum рублей")
+
+        Add(totalSum = totalSum) {
+            products = products + Product(
+                id = products.size,
+                name = "Товар #${products.size + 1}",
+                price = Random.nextInt(0, 100)
+            )
+        }
+
+        if (products.isNotEmpty()) {
+            Remove {
+                products = products.dropLast(1)
+            }
+        }
     }
 }
 
-// 2
-@Preview(showBackground = true)
-@Composable
-fun numberTwo(){
-    Box(modifier = Modifier
-        .size(width = 240.dp, height = 120.dp)
-        .background(Color.Blue),
-        contentAlignment = Alignment.Center) {
 
-        Image(painter = painterResource(R.drawable.circle),
-            contentDescription = "Круг",
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.FillBounds,
-            colorFilter = ColorFilter.tint(Color.Magenta))
+
+@Composable
+fun Add(totalSum: Int, onAdd: () -> Unit) {
+    val context = LocalContext.current
+    val isFreeDelivery = totalSum > 500
+
+    LaunchedEffect(isFreeDelivery) {
+        if (isFreeDelivery) {
+            Toast.makeText(context, "Доставка бесплатная!", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    Button(onClick = onAdd) {
+        Text(text = "Добавить товар")
     }
 }
+
+@Composable
+fun Remove(onRemove: () -> Unit) {
+    Button(onClick = onRemove) {
+        Text(text = "Удалить товар")
+    }
+}
+
+data class Product(
+    val id: Int,
+    val name: String,
+    val price: Int
+)
