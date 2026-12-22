@@ -18,20 +18,20 @@ class Test {
         composeTestRule.setContent { WaterTracker() }
     }
     @Test
-    fun addButton_addsWater() {
+    fun Test1() {
         composeTestRule.onNodeWithText("+250 мл").assertIsDisplayed()
         composeTestRule.onNodeWithText("+250 мл").performClick()
         composeTestRule.onNodeWithText("250 мл").assertIsDisplayed()
     }
     @Test
-    fun finishDayButton_resetsWater() {
+    fun Test2() {
         composeTestRule.onNodeWithText("+250 мл").performClick()
         composeTestRule.onNodeWithText("Завершить день").assertIsDisplayed()
         composeTestRule.onNodeWithText("Завершить день").performClick()
         composeTestRule.onNodeWithText("0 мл").assertIsDisplayed()
     }
     @Test
-    fun daysCounter_growsAndResets() {
+    fun Test3() {
         repeat(6) {
             composeTestRule.onNodeWithText("+250 мл").performClick()
         }
