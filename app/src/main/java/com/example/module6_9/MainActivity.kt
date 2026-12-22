@@ -37,13 +37,9 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun WaterTracker() {
-
-    // Количество выпитой воды
     var waterCount by rememberSaveable {
         mutableStateOf(0)
     }
-
-    // Количество дней подряд с нормой воды
     var daysInRow by rememberSaveable {
         mutableStateOf(0)
     }
@@ -64,8 +60,6 @@ fun WaterTracker() {
         )
 
         Spacer(modifier = Modifier.height(48.dp))
-
-        // Вывод количества выпитой воды
         Text(
             text = "$waterCount мл",
             fontSize = 48.sp,
@@ -74,8 +68,7 @@ fun WaterTracker() {
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-
-        // Кнопка добавления воды
+        
         Button(
             colors = ButtonDefaults.buttonColors(),
             onClick = {
@@ -92,7 +85,6 @@ fun WaterTracker() {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Кнопка завершения дня
         Button(
             colors = ButtonDefaults.buttonColors(),
             onClick = {
@@ -115,7 +107,6 @@ fun WaterTracker() {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Вывод количества дней подряд
         Text(
             text = "Дней подряд: $daysInRow",
             fontSize = 20.sp,
